@@ -353,6 +353,14 @@ details summary{cursor:pointer}
 .vmsg{font-size:13.5px;margin-top:5px}.vmsg.ok{color:var(--green)}.vmsg.bad{color:var(--red)}
 .lbn{padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}.lbn:last-child{border-bottom:0}.lbn small{font-size:12.5px}
 .av{flex:none}
+.ktab th,.ktab td{padding:9px 10px;font-size:14.5px;vertical-align:middle}.ktab td small{display:block;color:var(--muted);font-size:12.5px}
+.ktab .kauto td{background:var(--surface-2)}.ktab select.kacc,.ktab select.kproj{width:100%;text-align:left;display:block}.ktab select.kproj{margin-top:6px;color:var(--muted)}.ktab{table-layout:fixed}.ktab td input.in.sm{width:100%}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.trow>div>span{display:block;font-size:15px}.ts{display:inline-flex;gap:4px;align-items:center;font-size:12.5px}.ts svg{width:13px;height:13px}
+.ts.ok{color:var(--green)}.ts.os{color:var(--amber)}.ts.man{color:var(--blue-ink)}.ts.bad{color:var(--red)}.in.badin{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}.in.osin{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset}
+.tsup{padding:4px 0 10px;border-bottom:1px solid var(--line)}.tsup b{font-weight:600;display:block}.tsup small{color:var(--muted)}
+.kpnote{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+main{overflow-anchor:none}
 </style>
 
 </head>
@@ -377,7 +385,7 @@ if(x===H){try{sessionStorage.setItem('ebbok',H)}catch(e){}g.remove()}else docume
 <div class="toast" id="toast" role="status"></div>
 <script>
 "use strict";
-const TODAY='2026-11-12', KEY='ebb-ekonomi-v22', EUR=11.5, LEA='Lea', MONTH='oktober 2026';
+const TODAY='2026-11-12', KEY='ebb-ekonomi-v23', EUR=11.5, LEA='Lea', MONTH='oktober 2026';
 
 /* ================= Grunddata (exempel) ================= */
 const KUNDER=[
@@ -538,8 +546,8 @@ const SITES0=seedSites();
 function inv(id,sup,nr,date,net,o){return Object.assign({id,sup,nr,date,net,cur:'SEK',ref:'',p:null,orderer:null,att:{},st:'koppla',lines:null,recv:date},o)}
 function doc(id,kind,site,o){return Object.assign({id,kind,site,st:'klar',excl:[],conf:96,box:kind==='cw'?'faktura':'elfaktura'},o)}
 function seed(){const L=[
- inv('F-2118','rexel','9902231','2026-11-06',42750,{ref:'Teodor / Skavsta',sug:'EBB-2026-007',sugWhy:'Inget projekt-ID på fakturan, men leveransadressen är General Schybergs väg 22 (Skavsta).',deliv:'General Schybergs väg 22, 611 92 Nyköping',lines:[['Laddkabel typ 2, 7 m',4,8760],['Jordfelsbrytare typ B 40 A',6,21300],['Kabelrännor och fästmaterial',1,12690]]}),
- inv('F-2117','grav','554','2026-11-08',148000,{ref:'EBB-2026-0O6',sug:'EBB-2026-006',sugWhy:'Projekt-ID:t är felskrivet (bokstaven O i stället för siffran 0).',lines:[['Slutfaktura schakt och fundament',1,114000],['Bergsprängning vid fundament 3',1,34000]]}),
+ inv('F-2118','rexel','9902231','2026-11-06',42750,{unsure:['nr','ocrnr'],ref:'Teodor / Skavsta',sug:'EBB-2026-007',sugWhy:'Inget projekt-ID på fakturan, men leveransadressen är General Schybergs väg 22 (Skavsta).',deliv:'General Schybergs väg 22, 611 92 Nyköping',lines:[['Laddkabel typ 2, 7 m',4,8760],['Jordfelsbrytare typ B 40 A',6,21300],['Kabelrännor och fästmaterial',1,12690]]}),
+ inv('F-2117','grav','554','2026-11-08',148000,{ocr:{bg:'5874-2219'},ref:'EBB-2026-0O6',sug:'EBB-2026-006',sugWhy:'Projekt-ID:t är felskrivet (bokstaven O i stället för siffran 0).',lines:[['Slutfaktura schakt och fundament',1,114000],['Bergsprängning vid fundament 3',1,34000]]}),
  inv('F-2116','ca','40021','2026-11-04',382000,{ref:'Lager Västerås',lines:[['Charge Amps Aura, 2 x 22 kW',40,382000]]}),
  inv('F-2115','sonepar','7341120','2026-11-03',184320,{ref:'EBB-2026-007',dup:'F-2101',recv:'2026-11-09'}),
  inv('F-2114','schakt','2026-118','2026-11-06',312000,{ref:'EBB-2026-007',p:'EBB-2026-007',orderer:'Nikola Svensson',st:'attest',att:{o:'2026-11-09 08:12'},lines:[['Delfaktura 1: schakt och kabelförläggning',1,270000],['ÄTA 1: extra schakt',1,42000]]}),
@@ -563,7 +571,7 @@ function seed(){const L=[
  inv('F-2089','sonepar','7329811','2026-06-02',61000,{ref:'EBB-2026-004',p:'EBB-2026-004',orderer:'Nikola Svensson',st:'betald',paid:'2026-06-30'}),
  inv('F-2088','telia','T-91027733','2026-11-01',4380,{ref:'Kundnr 1100-29',p:'NONE',orderer:'Teodor',st:'betald',paid:'2026-11-11'})
 ];
-L.forEach(f=>{f.vat=(SUP[f.sup][2]||f.cur==='EUR')?0:Math.round(f.net*.25);if(!f.lines)f.lines=[['Enligt order',1,f.net]]});
+L.forEach(f=>{if(!f.due)f.due=addD(f.date,30);f.vat=(SUP[f.sup][2]||f.cur==='EUR')?0:Math.round(f.net*.25);if(!f.lines)f.lines=[['Enligt order',1,f.net]]});
 const D=[
  doc('D-401','el','uddevalla',{sup:'Uddevalla Energi',from:'ekonomi@uterminal.se',recv:'2026-11-04 09:12',file:'Uddevalla_Energi_okt.pdf',parts:{elnat:13539.63},kwh:21896.9,excl:[['Fjärrvärme',6713.53],['Renhållning',400.11]]}),
  doc('D-402','el','uddevalla',{sup:'Fortum',from:'ekonomi@uterminal.se',recv:'2026-11-04 09:12',file:'Fortum_okt.pdf',parts:{elhandel:11920.40},kwh:21896.9}),
@@ -588,7 +596,7 @@ const av={};['uddevalla','rexdahl','stg1','smedvallen','fabero'].forEach(k=>av[k
 const lon={'2026-09':{},'2026-10':{'Ali Hassan':{locked:'2026-11-01 16:20'},'Johan Berg':{locked:'2026-11-02 07:45'},'Mikael Ström':{locked:'2026-11-01 18:02'},'Sara Nyberg':{locked:'2026-11-03 09:10'},'Erik Lind':{},'Nikola Svensson':{}}};
 ['Ali Hassan','Johan Berg','Erik Lind','Mikael Ström','Sara Nyberg','Nikola Svensson'].forEach(n=>lon['2026-09'][n]={locked:'2026-10-01 16:00',sent:'2026-10-03 10:00'});
 lon['2026-09'].Teodor={locked:'2026-10-01 16:00',sent:'2026-10-03 10:00'};lon['2026-10'].Teodor={};const tt=seedTime();
- const s={inv:L,docs:D,log:log.reverse(),av,lon,sites:seedSites(),n:2123,dn:409,sim:0,time:tt.time,tn:tt.tn,offers:seedOffers(),orders:ORD,minv:seedManual(),mseq:4,leads:seedLeads(),lseq:8,oseq:11};
+ const s={inv:L,docs:D,log:log.reverse(),av,lon,sites:seedSites(),n:2123,dn:409,sim:0,time:tt.time,tn:tt.tn,supDef:{},offers:seedOffers(),orders:ORD,minv:seedManual(),mseq:4,leads:seedLeads(),lseq:8,oseq:11};
 s.av.surte.snap=null;return s}
 let S;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -1334,10 +1342,11 @@ function pageKund(id){const k=kund(id);if(!k)return'<p>Kunden finns inte.</p>';c
 function paper(f){const s=sup(f);const p=f.p&&proj(f.p);const cur=f.cur==='EUR'?'EUR':'kr';const m=n=>NF.format(n)+' '+cur;
  const refBad=!f.p&&f.st==='koppla';
  return `<div class="paper">${f.dup&&f.st==='koppla'?'<div class="stamp">KOPIA?</div>':''}
- <div class="r"><div><h4>${esc(s[0])}</h4><div>${esc(s[1])}</div></div><div style="text-align:right"><b style="font-size:17px">${f.cur==='EUR'?'INVOICE':'FAKTURA'}</b><div>Nr <span class="hl">${esc(f.nr)}</span></div><div>Datum ${f.date}</div></div></div>
+ <div class="r"><div><h4>${esc(s[0])}</h4><div>${esc(s[1])}</div></div><div style="text-align:right"><b style="font-size:17px">${f.cur==='EUR'?'INVOICE':'FAKTURA'}</b><div>Nr <span class="hl">${esc(f.nr)}</span></div><div>Datum <span class="hl">${f.date}</span></div><div>Förfaller <span class="hl">${f.due||''}</span></div></div></div>
  <div class="r"><div><b>Köpare</b><div>EBB Charge AB</div><div>721 30 Västerås</div></div><div><b>Leveransadress</b><div ${f.deliv?'class="hl w"':''}>${esc(f.deliv||(p?p.addr:'EBB Charge AB, Västerås'))}</div><div style="margin-top:6px"><b>Er referens</b> <span class="hl ${refBad?'w':''}">${esc(f.ref)}</span></div></div></div>
  <table><thead><tr><th>Beskrivning</th><th class="n">Antal</th><th class="n">Belopp</th></tr></thead><tbody>${f.lines.map(l=>`<tr><td>${esc(l[0])}</td><td class="n">${l[1]}</td><td class="n">${m(l[2])}</td></tr>`).join('')}</tbody></table>
- <div style="margin-left:auto;width:60%"><div class="r" style="margin:0 0 4px"><span>Netto</span><span class="hl">${m(f.net)}</span></div><div class="r" style="margin:0 0 4px"><span>Moms</span><span>${f.vat?m(f.vat):f.cur==='EUR'?'Reverse charge':'Omvänd betalningsskyldighet'}</span></div><div class="r" style="margin:0;font-weight:700"><span>Att betala</span><span class="hl">${m(f.net+f.vat)}</span></div></div></div>`}
+ <div style="margin-left:auto;width:60%"><div class="r" style="margin:0 0 4px"><span>Netto</span><span class="hl">${m(f.net)}</span></div><div class="r" style="margin:0 0 4px"><span>Moms</span><span>${f.vat?m(f.vat):f.cur==='EUR'?'Reverse charge':'Omvänd betalningsskyldighet'}</span></div><div class="r" style="margin:0;font-weight:700"><span>Att betala</span><span class="hl">${m(f.net+f.vat)}</span></div></div>
+ <div style="margin-top:22px;font-size:11.5px;color:#444;border-top:1px solid #ddd;padding-top:8px">Betala till ${String(invBg(f)).startsWith('IBAN')?'':'bankgiro '}<span class="hl ${bgMismatch(f)?'e':''}">${esc(invBg(f))}</span> · OCR <span class="hl ${(f.unsure||[]).includes('ocrnr')?'w':''}">${esc(invOcrNr(f))}</span></div></div>`}
 function projSelect(sel){return `<option value="">Välj projekt …</option>${PROJECTS.map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(p.name)} (${p.id})</option>`).join('')}<option value="NONE" ${sel==='NONE'?'selected':''}>Utan projekt (lager eller omkostnad)</option>`}
 const staffSelect=sel=>`<option value="">Välj beställare …</option>${STAFF.filter(s=>s.n!==LEA).map(s=>`<option ${s.n===sel?'selected':''}>${esc(s.n)}</option>`).join('')}`;
 function ordSrc(f){const pl=proj(f.p)&&proj(f.p).pm;const src=f.osrc||(f.po&&PO(f.po)&&PO(f.po).by===f.orderer?'po':pl===f.orderer?'pl':'manuell');
@@ -1346,21 +1355,21 @@ function drawerInv(){const f=F(U.open);if(!f)return;const s=sup(f);
  const idx={koppla:1,avvikelse:2,attest:3,fortnox:4,betald:6,borttagen:0,lases:0}[f.st];
  const steps=['Mottagen','Kopplad till projekt','Pris kontrollerat','Attesterad','Skickad till Fortnox','Betald'].map((t,i)=>`<div class="${i<idx?'d':i===idx?'c':''}">${t}</div>`).join('');
  let main='';
- if(f.st==='koppla'){main=`<div class="box"><h3>Koppla till projekt</h3>
+ if(f.st==='koppla'){main=`${tolkBox(f,true)}<div class="box"><h3>Koppla till projekt</h3>
   ${f.dup?`<div class="note r" style="margin-bottom:14px">${ic('warn')}<div><b>Ser ut som en dubblett av <button class="lnk" data-a="open" data-id="${f.dup}">${f.dup}</button>.</b> Samma leverantör, nummer och belopp. Ta bort den om det stämmer.</div></div>`:''}
   ${f.sug?`<div class="note" style="margin-bottom:14px">${ic('link')}<div><b>Förslag: ${esc(pname(f.sug))}.</b> ${esc(f.sugWhy)}</div></div>`:''}
   <div class="fld"><label for="pSel">Projekt</label><select id="pSel">${projSelect(f.sug)}</select></div>
   <div class="fld" style="margin-top:12px"><label for="oSel">Beställare</label><select id="oSel">${staffSelect(f.orderer||(f.sug&&proj(f.sug)?proj(f.sug).pm:''))}</select><small class="mut" style="font-size:13px">Förval är projektledaren. Byt om någon annan beställde.</small></div>
   <div class="fld" style="margin-top:12px"><label for="poSel">Materialbeställning (om det finns en)</label><select id="poSel"><option value="">Ingen beställning</option>${S.orders.filter(o=>o.sup===f.sup).map(o=>`<option value="${o.id}" ${f.po===o.id?'selected':''}>${o.id} · ${esc(pname(o.p))} · ${kr(poTotal(o))}</option>`).join('')}</select></div>
-  <div class="acts" style="margin-top:16px"><button class="btn pri" data-a="link" data-id="${f.id}">Koppla och skicka till attest</button><button class="btn ghost" data-a="remove" data-id="${f.id}">Ta bort</button></div></div>`}
- else if(f.st==='avvikelse'){main=`<div class="box"><h3>Projekt</h3><div class="linked"><div style="flex:1"><b>${esc(pname(f.p))}</b><small>${f.p} · beställare ${esc(f.orderer)}</small></div></div></div>${priceBox(f)}${reviewBox(f)}`}
+</div>${kontBox(f,true)}${(()=>{const bl=linkBlockers(f);return `<div class="box">${bl.length?`<div class="note a" style="margin-bottom:12px">${ic('warn')}<div>${bl.join('<br>')}</div></div>`:''}<div class="acts"><button class="btn pri" data-a="link" data-id="${f.id}" ${bl.length?'disabled':''}>Koppla och skicka till attest</button><button class="btn ghost" data-a="remove" data-id="${f.id}">Ta bort</button></div></div>`})()}`}
+ else if(f.st==='avvikelse'){main=`<div class="box"><h3>Projekt</h3><div class="linked"><div style="flex:1"><b>${esc(pname(f.p))}</b><small>${f.p} · beställare ${esc(f.orderer)}</small></div></div></div>${priceBox(f)}${reviewBox(f)}${tolkBox(f,false)}${kontBox(f,true)}`}
  else if(f.st==='attest'||f.st==='fortnox'||f.st==='betald'){
   const srcTxt=ordSrc(f);
   const ordLine=`<div class="attrow"><div class="who"><b>${esc(f.orderer)}</b><small>Beställare · ${srcTxt}</small>${U.chOrd&&!f.att.o&&f.st==='attest'?`<div style="display:flex;gap:8px;margin-top:8px"><select class="in sm" id="chOrd" style="width:200px">${staffSelect(f.orderer)}</select><button class="btn sm pri" data-a="ordSave" data-id="${f.id}">Spara</button><button class="btn sm" data-a="ordCancel">Avbryt</button></div>`:''}</div>
    ${f.att.o?`<span class="ok">${ic('check')}Attesterad ${f.att.o.slice(5)}</span>`:f.st==='attest'?`${U.chOrd?'':`<button class="lnk" data-a="ordChange" style="margin-right:12px">Byt</button>`}<button class="btn pri" data-a="attest" data-id="${f.id}" data-k="o">Attestera</button>`:''}</div>`;
   const line=(who,role,done,key)=>`<div class="attrow"><div class="who"><b>${esc(who)}</b><small>${role}</small></div>${done?`<span class="ok">${ic('check')}Attesterad ${done.slice(5)}</span>`:f.st==='attest'?`<button class="btn pri" data-a="attest" data-id="${f.id}" data-k="${key}">Attestera</button>`:''}</div>`;
   main=`<div class="box"><h3>Projekt</h3><div class="linked"><div style="flex:1"><b>${esc(pname(f.p))}</b><small>${f.p==='NONE'?'Lager eller omkostnad':f.p}</small></div>${f.st==='attest'?`<button class="lnk" data-a="unlink" data-id="${f.id}">Ändra</button>`:''}</div></div>
-  ${f.po?priceBox(f):''}<div class="box"><h3>Attest</h3>${ordLine}${line(LEA,'Attesterar alla fakturor',f.att.l,'l')}
+  ${tolkBox(f,false)}${f.po?priceBox(f):''}${kontBox(f,f.st==='attest')}<div class="box"><h3>Attest</h3>${ordLine}${line(LEA,'Attesterar alla fakturor',f.att.l,'l')}
   ${f.st==='attest'?'<p class="mut small" style="margin:12px 0 0">När båda har attesterat skickas fakturan till Fortnox automatiskt.</p>':''}</div>
   ${f.st!=='attest'?`<div class="box"><h3>Fortnox</h3><div class="attrow"><div class="who"><b>Skickad till Fortnox</b><small>${f.sent||'—'}</small></div><span class="ok">${ic('check')}</span></div>
    <div class="attrow"><div class="who"><b>Betald</b><small>${f.paid?f.paid+', enligt Fortnox':'Väntar. Fortnox meddelar när den är betald.'}</small></div>${f.paid?`<span class="ok">${ic('check')}</span>`:`<button class="btn ghost" data-a="pay" data-id="${f.id}">Simulera betalning</button>`}</div></div>`:''}`}
@@ -1371,8 +1380,67 @@ function drawerInv(){const f=F(U.open);if(!f)return;const s=sup(f);
  <div class="steps">${steps}</div>
  <div class="db"><div class="col">${paper(f)}</div><div class="col">${main}
  <div class="box"><h3>Historik</h3><div class="hist">${hist.map(h=>`<div><span>${h.t.slice(5)}</span><span><b style="font-weight:600">${esc(h.u)}</b> · ${esc(h.x)}</span></div>`).join('')}</div></div></div></div>`}
+/* ================= Tolkning och kontering av leverantörsfakturor ================= */
+const KONTO={'1460':'Lager av handelsvaror','2440':'Leverantörsskulder','2614':'Utgående moms omvänd skattskyldighet 25 %','2615':'Utgående moms import av varor 25 %','2641':'Debiterad ingående moms','2645':'Beräknad ingående moms på förvärv från utlandet','2647':'Ingående moms omvänd skattskyldighet','3740':'Öres- och kronutjämning','4010':'Inköp material och varor','4600':'Legoarbeten och underentreprenader','5220':'Hyra av inventarier och verktyg','5420':'Programvaror','5710':'Frakter och transporter','6212':'Mobiltelefon','6990':'Övriga externa kostnader'};
+const COSTACC=['4010','4600','5220','5710','1460','5420','6212','6990'];
+const MOMS={normal:['Normal','Momsen bokas utifrån fakturan'],omvand:['Omvänd skattskyldighet','25 % beräknas och bokas på 2647 och 2614'],eu:['Inköp EU','25 % beräknas och bokas på 2645 och 2614'],import:['Import','25 % beräknas och bokas på 2645 och 2615']};
+const SUPX={sonepar:{org:'556041-7425',bg:'5050-1234',acc:'4010',moms:'normal'},rexel:{org:'556062-1981',bg:'5277-9010',acc:'4010',moms:'normal'},siemens:{org:'DE129274202',bg:'IBAN DE44 5007 0010 0000 4410 00',acc:'4010',moms:'eu'},
+ ca:{org:'556897-6131',bg:'5868-2201',acc:'4010',moms:'normal'},ahlsell:{org:'556882-8908',bg:'5420-0901',acc:'4010',moms:'normal'},ramirent:{org:'556026-6773',bg:'5137-4410',acc:'5220',moms:'normal'},
+ cramo:{org:'556227-4373',bg:'5211-0098',acc:'5220',moms:'normal'},telia:{org:'556430-0142',bg:'5600-9999',acc:'6212',moms:'normal'},schakt:{org:'559123-4567',bg:'5590-1123',acc:'4600',moms:'omvand'},
+ grav:{org:'559876-1122',bg:'5874-2211',acc:'4600',moms:'omvand'},bergman:{org:'556998-3344',bg:'5501-7788',acc:'4600',moms:'omvand'}};
+const supDef=f=>(S.supDef&&S.supDef[f.sup])||{acc:SUPX[f.sup].acc,moms:SUPX[f.sup].moms};
+const r2=n=>Math.round(n*100)/100;
+const invBg=f=>(f.ocr&&f.ocr.bg)||SUPX[f.sup].bg;
+const invOcrNr=f=>(f.ocr&&f.ocr.nr!=null)?f.ocr.nr:('56'+String(f.nr).replace(/\D/g,'')+'08').slice(0,16);
+const bgNorm=v=>String(v||'').replace(/[^0-9A-Z]/gi,'').toUpperCase();
+const bgMismatch=f=>bgNorm(invBg(f))!==bgNorm(SUPX[f.sup].bg);
+function netSek(f){return f.cur==='EUR'?r0(f.net*EUR):f.net}
+function vatSek(f){return f.cur==='EUR'?0:(f.vat||0)}
+function kontOf(f){const d=supDef(f);return {moms:(f.kont&&f.kont.moms)||d.moms,rows:(f.kont&&f.kont.rows)||[{acc:d.acc,p:'',amt:netSek(f)}]}}
+function kontLines(f,pSel){const k=kontOf(f);const net=netSek(f),vat=vatSek(f),tot=r2(net+vat+(f.rnd||0));const L=[];
+ k.rows.forEach((r,i)=>L.push({acc:r.acc,p:r.p||pSel||f.p||'',deb:r2(+r.amt||0),kred:0,row:i}));
+ if(k.moms==='normal'){if(vat)L.push({acc:'2641',deb:vat,kred:0,auto:1})}
+ else{const x=r2(net*.25);const [a,b]={omvand:['2647','2614'],eu:['2645','2614'],import:['2645','2615']}[k.moms];L.push({acc:a,deb:x,kred:0,auto:1},{acc:b,deb:0,kred:x,auto:1})}
+ if(f.rnd)L.push({acc:'3740',deb:f.rnd>0?f.rnd:0,kred:f.rnd<0?-f.rnd:0,auto:1});
+ L.push({acc:'2440',deb:0,kred:tot,auto:1});
+ const deb=r2(L.reduce((s,l)=>s+l.deb,0)),kred=r2(L.reduce((s,l)=>s+l.kred,0));const costSum=r2(k.rows.reduce((s,r)=>s+(+r.amt||0),0));
+ const warn=k.moms!=='normal'&&vat?`Fakturan har ${kr(vat)} i moms men momstypen är ${MOMS[k.moms][0].toLowerCase()}. Kontrollera momstypen.`:k.moms==='normal'&&!vat&&f.cur!=='EUR'?'Fakturan har ingen moms. Om leverantören fakturerar med omvänd skattskyldighet, välj den momstypen.':'';
+ return {k,L,deb,kred,ok:Math.abs(deb-kred)<.005&&k.rows.every(r=>+r.amt>0),rest:r2(net-costSum),warn}}
+const dec2=n=>dec(n,2);
+function kontBox(f,editable,pSel){const x=kontLines(f,pSel);const d=supDef(f);const s=sup(f);
+ const fp=pSel||f.p;const fpName=fp&&fp!=='NONE'?esc(pname(fp)):'';const split=(f.kont&&f.kont.rows||[]).length>1;
+ const pOpt=v=>`<option value="" ${!v?'selected':''}>${fpName?fpName+' (fakturans projekt)':'Fakturans projekt'}</option>${PROJECTS.map(p=>`<option value="${p.id}" ${v===p.id?'selected':''}>${esc(p.name)} (${p.id})</option>`).join('')}<option value="NONE" ${v==='NONE'?'selected':''}>Inget projekt</option>`;
+ const rowH=l=>l.auto?`<tr class="kauto"><td><b>${l.acc}</b><small>${esc(KONTO[l.acc]||'')}${l.acc==='2440'?'':' · automatisk'}</small></td><td class="num">${l.deb?dec2(l.deb):''}</td><td class="num">${l.kred?dec2(l.kred):''}</td><td></td></tr>`
+  :editable?`<tr><td><select class="in sm kacc" data-kc="${l.row}:acc">${COSTACC.map(a=>`<option value="${a}" ${a===x.k.rows[l.row].acc?'selected':''}>${a} ${KONTO[a]}</option>`).join('')}</select>${split?`<select class="in sm kproj" data-kc="${l.row}:p" aria-label="Projekt">${pOpt(x.k.rows[l.row].p)}</select>`:`<small class="kpnote">${fpName?'Projekt '+fpName:f.st==='koppla'?'Projektet väljs ovan':'Inget projekt'}</small>`}</td>
+   <td class="num"><input class="in sm" data-kc="${l.row}:amt" inputmode="decimal" value="${dec2(+x.k.rows[l.row].amt||0)}"></td><td></td><td>${x.k.rows.length>1?`<button class="iconb" data-a="kDel" data-id="${f.id}" data-i="${l.row}" aria-label="Ta bort rad">${ic('trash')}</button>`:''}</td></tr>`
+  :`<tr><td><b>${l.acc}</b><small>${esc(KONTO[l.acc]||'')} · ${l.p&&l.p!=='NONE'?'projekt '+esc(pname(l.p)):'inget projekt'}</small></td><td class="num">${dec2(l.deb)}</td><td class="num"></td><td></td></tr>`;
+ const changed=editable&&(x.k.moms!==d.moms||x.k.rows[0].acc!==d.acc);
+ return `<div class="box"><h3>Kontering</h3><p class="mut small" style="margin:-6px 0 12px">Förval för ${esc(s[0])}: ${d.acc} ${esc(KONTO[d.acc])} · ${MOMS[d.moms][0]}${editable?'. Ändra här om fakturan ska bokas annorlunda.':''}</p>
+ <div class="fld"><span>Momstyp</span>${editable?`<div class="chips2">${Object.entries(MOMS).map(([k,v])=>`<button class="chip ${x.k.moms===k?'on':''}" data-a="kMoms" data-id="${f.id}" data-k="${k}" title="${v[1]}">${v[0]}</button>`).join('')}</div>`:`<div class="v">${MOMS[x.k.moms][0]}</div>`}<small class="mut" style="font-size:13px">${MOMS[x.k.moms][1]}</small></div>
+ ${x.warn?`<div class="note a" style="margin-top:10px">${ic('warn')}<div>${esc(x.warn)}</div></div>`:''}
+ <div class="tw" style="margin-top:12px"><table class="t ktab"><thead><tr><th>Konto och projekt</th><th class="num" style="width:130px">Debet</th><th class="num" style="width:110px">Kredit</th><th style="width:36px"></th></tr></thead><tbody>${x.L.map(rowH).join('')}</tbody>
+ <tfoot><tr><td>Summa</td><td class="num" id="kDeb">${dec2(x.deb)}</td><td class="num" id="kKred">${dec2(x.kred)}</td><td></td></tr></tfoot></table></div>
+ <div id="kMsg">${kontMsg(x)}</div>
+ ${editable?`<div class="acts" style="margin-top:10px"><button class="btn sm" data-a="kAdd" data-id="${f.id}">${ic('plus')}Dela upp på fler rader</button>${changed?`<button class="btn sm" data-a="kDefault" data-id="${f.id}">Spara ${x.k.rows[0].acc} · ${MOMS[x.k.moms][0]} som förval för ${esc(s[0])}</button>`:''}</div>`:f.st==='fortnox'||f.st==='betald'?'<p class="mut small" style="margin:10px 0 0">Bokförd i Fortnox med den här konteringen.</p>':''}</div>`}
+function kontMsg(x){return x.ok?`<div class="vmsg ok">✓ Konteringen balanserar. Differens 0,00 kr.</div>`:`<div class="vmsg bad">Konteringen balanserar inte. ${x.rest>0?`${dec2(x.rest)} kr kvar att fördela på kostnadsrader.`:x.rest<0?`Kostnadsraderna är ${dec2(-x.rest)} kr för höga.`:'Varje kostnadsrad behöver ett belopp.'}</div>`}
+function tolkBox(f,editable){const s=sup(f);const x=SUPX[f.sup];const un=f.unsure||[];const man=f.man||{};
+ const st=k=>k==='bg'&&bgMismatch(f)?`<small class="ts bad">${ic('warn')}Skiljer sig från leverantören</small>`:man[k]?'<small class="ts man">Ändrat av dig</small>':un.includes(k)?`<small class="ts os">${ic('warn')}Osäkert tolkat värde</small>`:'<small class="ts ok">Rimligt tolkat värde</small>';
+ const cur=f.cur==='EUR'?' (EUR)':'';
+ const fld=(k,lab,val,type)=>`<div class="trow"><div><span>${lab}</span>${st(k)}</div>${editable?`<input class="in ${un.includes(k)&&!man[k]?'osin':''} ${k==='bg'&&bgMismatch(f)?'badin':''}" data-oc="${k}" ${type==='date'?'type="date"':'inputmode="decimal"'} value="${esc(val)}">`:`<div class="v">${esc(val)}</div>`}</div>`;
+ const mis=bgMismatch(f);
+ return `<div class="box"><h3>Tolkat från fakturan</h3>
+ <div class="tsup"><b>${esc(s[0])}</b><small>${esc(x.org)} · registrerat bankgiro ${esc(x.bg)}</small></div>
+ ${fld('nr','Fakturanummer',f.nr)}${fld('date','Fakturadatum',f.date,'date')}${fld('due','Förfallodatum',f.due,'date')}
+ ${fld('vat','Moms'+cur,dec2(f.vat))}${fld('total','Total'+cur,dec2(r2(f.net+f.vat)))}${fld('ocrnr','OCR',invOcrNr(f))}${fld('bg','Bankgiro på fakturan',invBg(f))}
+ ${mis?`<div class="note r" style="margin-top:10px">${ic('warn')}<div><b>Bankgirot på fakturan stämmer inte med leverantören.</b> Fakturan anger ${esc(invBg(f))}, men ${esc(s[0])} har ${esc(x.bg)} registrerat. Det är så fakturabedrägerier brukar se ut. Ring leverantören på ett nummer du redan har, inte ett som står på fakturan.
+   ${editable?`<label class="small" style="display:flex;gap:8px;margin-top:8px;align-items:flex-start"><input type="checkbox" data-a="bgOk" data-id="${f.id}" ${f.bgOk?'checked':''}> Jag har kontrollerat bankgirot direkt med leverantören</label>`:f.bgOk?`<div class="small" style="margin-top:6px">Kontrollerat av ${esc(f.bgOk)}.</div>`:''}</div></div>`
+  :`<div class="vmsg ok" style="margin-top:8px">✓ Bankgirot är samma som det som är registrerat på leverantören.</div>`}</div>`}
+function linkBlockers(f,pSel){const b=[];const x=kontLines(f,pSel);if(!x.ok)b.push('Konteringen balanserar inte');if(bgMismatch(f)&&!f.bgOk)b.push('Bankgirot är inte kontrollerat med leverantören');return b}
+function kontText(f){return kontLines(f).L.map(l=>`${l.acc} ${l.deb?'D '+dec2(l.deb):'K '+dec2(l.kred)}`).join(', ')}
+
 /* ================= Drawer ================= */
-function drawer(){if(U.openUtf)return drawerUtf();if(U.openSess)return drawerSess();if(U.openDoc)return drawerDoc();if(U.openAv)return drawerAv();if(U.open)return drawerInv()}
+function drawer(){const db=$('drawer').querySelector('.db');const sc=db?db.scrollTop:0;drawerInner();const n=$('drawer').querySelector('.db');if(n)n.scrollTop=sc}
+function drawerInner(){if(U.openUtf)return drawerUtf();if(U.openSess)return drawerSess();if(U.openDoc)return drawerDoc();if(U.openAv)return drawerAv();if(U.open)return drawerInv()}
 function show(){drawer();$('drawer').classList.add('on');$('scrim').classList.add('on');const x=$('drawer').querySelector('.x');x&&x.focus();const db=$('drawer').querySelector('.db');if(db)db.scrollTop=0}
 function openInv(id){U.open=id;U.openDoc=null;U.openAv=null;U.back=null;const f=F(id);if(f)f.fresh=false;show()}
 function openDoc(id,from){U.openDoc=id;U.back=from||null;U.open=null;const d=Dc(id);if(d)d.fresh=false;show()}
@@ -1423,13 +1491,13 @@ const A={
  open(d){U.rv=null;U.chOrd=false;openInv(d.id)},simDoc(){simDoc()},openDoc(d){openDoc(d.id,d.from)},openAv(d){openAv(d.id)},close(){close()},sim(){sim()},
  backAv(){openAv(U.back)},
  openAvNav(d){U.pendingAv=d.id},
- link(d){const f=F(d.id);const po=$('poSel')?$('poSel').value:'';let p=$('pSel').value;const o=$('oSel').value;if(po&&!p)p=PO(po).p;if(!p)return toast('Välj projekt.');if(!o)return toast('Välj vem som beställde.');
+ link(d){const f=F(d.id);{const bl=linkBlockers(f);if(bl.length)return toast(bl[0]+'.');}const po=$('poSel')?$('poSel').value:'';let p=$('pSel').value;const o=$('oSel').value;if(po&&!p)p=PO(po).p;if(!p)return toast('Välj projekt.');if(!o)return toast('Välj vem som beställde.');
   if(po&&PO(po).p!==p)return toast(`Beställning ${po} hör till ${pname(PO(po).p)}. Välj samma projekt.`);
   f.p=p;f.orderer=o;f.po=po||null;f.osrc=po&&PO(po).by===o?'po':proj(p)&&proj(p).pm===o?'pl':'manuell';f.osrc_by=U.me;f.att={};const c=f.po?priceCheck(f,S.orders,S.inv):null;f.st=c&&c.flag?'avvikelse':'attest';
-  log(f.id,`Kopplad till ${pname(p)}${po?' och beställning '+po:''}. Beställare: ${o}.${c?(c.flag?' Prisavvikelse +'+NF.format(c.over)+' kr.':' Stämmer mot beställningen.'):''}`);save();render();toast(f.st==='avvikelse'?'Prisavvikelse, granska fakturan':'Skickad till attest')},
+  log(f.id,`Kontering: ${kontText(f)} (${MOMS[kontOf(f).moms][0].toLowerCase()}).`);log(f.id,`Kopplad till ${pname(p)}${po?' och beställning '+po:''}. Beställare: ${o}.${c?(c.flag?' Prisavvikelse +'+NF.format(c.over)+' kr.':' Stämmer mot beställningen.'):''}`);save();render();toast(f.st==='avvikelse'?'Prisavvikelse, granska fakturan':'Skickad till attest')},
  unlink(d){const f=F(d.id);log(f.id,`Koppling till ${pname(f.p)}${f.po?' och '+f.po:''} ändras. Attesterna nollställs.`);f.st='koppla';f.sug=f.p;f.sugWhy='Tidigare kopplad hit.';f.p=null;f.att={};U.rv=null;save();render()},
- attest(d){const f=F(d.id);f.att[d.k]=now();const who=d.k==='o'?f.orderer:LEA;log(f.id,'Attesterad.',who);
-  if(f.att.o&&f.att.l){f.st='fortnox';f.sent=now();log(f.id,'Båda har attesterat. Skickad till Fortnox automatiskt.','Odoo');toast('Skickad till Fortnox')}else toast('Attesterad av '+who);save();render()},
+ attest(d){const f=F(d.id);if(!kontLines(f).ok)return toast('Konteringen balanserar inte. Rätta den innan du attesterar.');f.att[d.k]=now();const who=d.k==='o'?f.orderer:LEA;log(f.id,'Attesterad.',who);
+  if(f.att.o&&f.att.l){f.st='fortnox';f.sent=now();log(f.id,`Båda har attesterat. Skickad till Fortnox automatiskt med kontering ${kontText(f)}.`,'Odoo');toast('Skickad till Fortnox')}else toast('Attesterad av '+who);save();render()},
  pay(d){const f=F(d.id);f.st='betald';f.paid=TODAY;log(f.id,'Betald.','Fortnox');save();render();toast('Fortnox: betald')},
  remove(d){const f=F(d.id);const why=f.dup?'Dubblett av '+f.dup+'.':'Inte en faktura som ska betalas.';f.st='borttagen';f.removed=why;log(f.id,'Borttagen. '+why);save();render();toast('Borttagen')},
  restore(d){const f=F(d.id);f.st='koppla';log(f.id,'Återställd.');save();render()},
@@ -1555,23 +1623,37 @@ const A={
  lPromAdd(){const t=$('lpn').value.trim();if(!t)return;const l=LD(curLead());l.u.promises.push(t);lNote(l,'Löfte tillagt: '+t);save();render()},
  lPromDel(d){LD(curLead()).u.promises.splice(+d.i,1);save();render()},
  lNote(){const t=$('lnote').value.trim();if(!t)return;lNote(LD(curLead()),t);save();render()},
+ kMoms(d){const f=F(d.id);const k=ensureKont(f);if(k.moms===d.k)return;k.moms=d.k;log(f.id,`Momstyp ändrad till ${MOMS[d.k][0].toLowerCase()}.`,U.me);save();drawer()},
+ kAdd(d){const f=F(d.id);const k=ensureKont(f);const rest=kontLines(f).rest;k.rows.push({acc:k.rows[0].acc,p:'',amt:rest>0?rest:0});save();drawer()},
+ kDel(d){const f=F(d.id);ensureKont(f).rows.splice(+d.i,1);save();drawer()},
+ kDefault(d){const f=F(d.id);const k=kontOf(f);S.supDef=S.supDef||{};S.supDef[f.sup]={acc:k.rows[0].acc,moms:k.moms};log(f.id,`Nytt förval för ${sup(f)[0]}: ${k.rows[0].acc} · ${MOMS[k.moms][0].toLowerCase()}.`,U.me);save();drawer();toast('Förvalet är sparat för '+sup(f)[0])},
+ bgOk(d){const f=F(d.id);const el=document.querySelector('[data-a=bgOk]');f.bgOk=el&&el.checked?U.me+' '+now():null;if(f.bgOk)log(f.id,'Bankgirot kontrollerat direkt med leverantören.',U.me);save();drawer()},
  reset(){S=seed();U.mdraft=null;U.draft=null;save();close();render();toast('Demodata återställd')}
 };
 
 /* ================= Rendering ================= */
+function ensureKont(f){if(!f.kont)f.kont=JSON.parse(JSON.stringify(kontOf(f)));return f.kont}
 const curLead=()=>route().slice(5).toUpperCase();
-function render(){syncLeadProjects();sidebar();const r=route();
+function render(){const _m=$('main'),_sc=_m?_m.scrollTop:0;renderInner();if(_m)_m.scrollTop=_sc}
+function renderInner(){syncLeadProjects();sidebar();const r=route();
  $('view').innerHTML=r==='leads'?pageLeads():r.startsWith('lead-')?pageLead(r.slice(5).toUpperCase()):r.startsWith('faktura-')?pageMinv(r.slice(8).toUpperCase()):r==='offert'?pageOffert():r.startsWith('offert-')?pageOffer(r.slice(7).toUpperCase()):r==='utfakturor'?pageUtf():r==='tid'?pageTid():r==='vinstdelning'?pageVinst():r==='loner'?pageLoner():r==='kunder'?pageKunder():r.startsWith('kund-')?pageKund(r.slice(5)):
   r.startsWith('projekt-')?pageProjFakt(r.slice(8).toUpperCase()):r.startsWith('p-')?pageProjectPage(r.slice(2).toUpperCase()):pageFakturor();
  if($('drawer').classList.contains('on')){const db=$('drawer').querySelector('.db');const sc=db?db.scrollTop:0;drawer();const n=$('drawer').querySelector('.db');if(n)n.scrollTop=sc}}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;if(el.getAttribute('href')==='#')e.preventDefault();if(el.disabled)return;const f=A[el.dataset.a];if(f)f({...el.dataset})});
-document.addEventListener('change',e=>{const d=e.target.dataset;if(d.lu||d.ll||d.lc){setTimeout(()=>{const a=document.activeElement;const key=a&&a.dataset?['lu','ll','lc'].map(x=>a.dataset[x]&&`[data-${x}="${a.dataset[x]}"]`).find(Boolean):null;const pos=a&&a.selectionStart;render();if(key){const n=document.querySelector(key);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}}},0);return}
+document.addEventListener('change',e=>{const d=e.target.dataset;
+ if((d.kc||d.oc)&&U.open){setTimeout(()=>{const a=document.activeElement;const key=a&&a.dataset?(a.dataset.kc?`[data-kc="${a.dataset.kc}"]`:a.dataset.oc?`[data-oc="${a.dataset.oc}"]`:null):null;const sc=$('drawer').querySelector('.db').scrollTop;drawer();$('drawer').querySelector('.db').scrollTop=sc;if(key){const n=document.querySelector(key);if(n)n.focus()}},0);return}if(d.lu||d.ll||d.lc){setTimeout(()=>{const a=document.activeElement;const key=a&&a.dataset?['lu','ll','lc'].map(x=>a.dataset[x]&&`[data-${x}="${a.dataset[x]}"]`).find(Boolean):null;const pos=a&&a.selectionStart;render();if(key){const n=document.querySelector(key);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}}},0);return}
  const k=d.ch;if(!k)return;
  if(k==='mkund'&&U.mdraft){const v=e.target.value;const m=U.mdraft;m.kund=v;if(v&&v!=='__new'){const c=kundList().find(x=>x.id===v);m.kname=c.n;m.korg=c.org||'';if(c.email)m.email=c.email;const pp=PROJECTS.find(p=>p.kund===v);if(pp&&!m.kaddr)m.kaddr=pp.addr.replace(', ','\n');}else if(v==='__new'){m.kname='';m.korg='';m.kaddr='';m.email=''}render();return}
  if(k==='mall'&&U.draft){const i=+e.target.dataset.i;const m=MALLAR.find(x=>x.k===e.target.value);if(m){const l=U.draft.lines[i];l.d=fillT(m.t,i+1,l.p,U.draft.utr);$('od'+i).value=l.d;refreshOffer()}e.target.value='';return}
  if(k==='me'){U.me=e.target.value;U.tedit=null;render();toast('Inloggad som '+U.me)}
  if(k==='ttype'){const was=TY(U.ttype).g;U.ttype=e.target.value;if(TY(U.ttype).g!==was)U.tday=true;const keep={d:$('tD').value,n:$('tN').value,p:$('tP')?$('tP').value:null};render();$('tD').value=keep.d;$('tN').value=keep.n;if(keep.p&&$('tP'))$('tP').value=keep.p}});
-document.addEventListener('input',e=>{const lu=e.target.dataset.lu,ll=e.target.dataset.ll,lc=e.target.dataset.lc;
+document.addEventListener('input',e=>{const kc=e.target.dataset.kc,oc=e.target.dataset.oc;
+ if(kc&&U.open){const f=F(U.open);const k=ensureKont(f);const [i,fl]=kc.split(':');k.rows[+i][fl]=fl==='amt'?(num(e.target.value)||0):e.target.value;
+  const x=kontLines(f);$('kDeb').textContent=dec2(x.deb);$('kKred').textContent=dec2(x.kred);$('kMsg').innerHTML=kontMsg(x);save();return}
+ if(oc&&U.open){const f=F(U.open);const v=e.target.value;f.man=f.man||{};f.man[oc]=true;
+  if(oc==='nr')f.nr=v;else if(oc==='date')f.date=v;else if(oc==='due')f.due=v;else if(oc==='vat'){const t=f.net+f.vat;f.vat=num(v)||0;f.net=r2(t-f.vat)}else if(oc==='total'){f.net=r2((num(v)||0)-f.vat)}
+  else{f.ocr=f.ocr||{};f.ocr[oc==='ocrnr'?'nr':'bg']=v}save();return}
+ const lu=e.target.dataset.lu,ll=e.target.dataset.ll,lc=e.target.dataset.lc;
  if(lu||ll||lc){const l=LD(curLead());if(!l)return;let v=e.target.value;
   if(lu==='org'){const f=orgFmt(v);if(f!==v)e.target.value=f;v=f;const c=orgCheck(v);const m=$('orgMsg');if(m){const full=orgDigits(v).length===10;m.className='vmsg '+(!full?'':c.ok?'ok':'bad');m.textContent=!full?'':(c.ok?'✓ ':'')+c.msg}}
   if(lu==='anl'){const d=anlDigits(v),f=anlFmt(d);if(f!==v)e.target.value=f;v=d;const c=anlCheck(d);const m=$('anlMsg');if(m){m.className='vmsg '+(d.length<12?'':c.ok?'ok':'bad');m.textContent=d.length<12?'':(c.ok?'✓ ':'')+c.msg}}
